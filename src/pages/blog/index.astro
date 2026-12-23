@@ -1,0 +1,5 @@
+---
+import Base from "../../layouts/Base.astro";
+const posts = Object.values(import.meta.glob("./*.md", { eager: true }));
+---
+<Base title="Blog"><section class="hero"><h1>Blog</h1></section><section class="grid">{posts.map((p: any) => <a class="card" href={p.url}><h3>{p.frontmatter.title}</h3><p>{p.frontmatter.summary}</p></a>)}</section></Base>
